@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Henry Baraka Hardware — Shop</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="theme-color" content="#0b74de">
+  <meta name="description" content="Hardware store — tools, parts, and supplies. Clean, fast PWA." />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Henry Baraka Hardware</div>
+    <div class="search-area">
+      <input id="search" placeholder="Search tools, parts, brands..." />
+    </div>
+    <nav class="actions">
+      <button id="filterBtn">Filters</button>
+      <button id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+    </nav>
+  </header>
+
+  <main>
+    <aside id="filters" class="sidebar hidden">
+      <h3>Filters</h3>
+      <label>Category
+        <select id="categoryFilter">
+          <option value="all">All</option>
+        </select>
+      </label>
+      <label>Sort
+        <select id="sortBy">
+          <option value="popular">Popular</option>
+          <option value="price_low">Price: low → high</option>
+          <option value="price_high">Price: high → low</option>
+        </select>
+      </label>
+      <button id="applyFilters">Apply</button>
+    </aside>
+
+    <section class="product-area">
+      <div id="productGrid" class="grid"></div>
+      <div id="loading" class="loading">Loading products...</div>
+    </section>
+  </main>
+
+  <div id="cartPanel" class="cart hidden">
+    <h3>Your Cart</h3>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+      <div>Total: KES <span id="cartTotal">0</span></div>
+      <button id="checkout">Message Seller</button>
+    </div>
+  </div>
+
+  <template id="productTemplate">
+    <article class="card">
+      <img class="card-img" alt="product image" />
+      <div class="card-body">
+        <h4 class="card-title"></h4>
+        <p class="card-price"></p>
+        <p class="card-desc"></p>
+        <div class="card-meta">
+          <span class="badge"></span>
+          <span class="rating"></span>
+        </div>
+        <div class="card-actions">
+          <button class="addCart">Buy</button>
+          <button class="fav">♥</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js"></script>
+  <script>
+    // Register service worker for PWA
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch((err) => console.warn('SW failed', err));
+    }
+  </script>
+</body>
+</html>
