@@ -1,0 +1,12 @@
+{
+  "name": "Henry Baraka Hardware",
+  "short_name": "HB Hardware",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b74de",
+  "icons": [
+    { "src": "https://via.placeholder.com/192x192.png?text=HB", "sizes": "192x192", "type": "image/png" },
+    { "src": "https://via.placeholder.com/512x512.png?text=HB", "sizes": "512x512", "type": "image/png" }
+  ]
+}
